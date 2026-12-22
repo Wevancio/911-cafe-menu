@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototipo 3D, Caramel Macchiato (demo)</title>
+<meta name="theme-color" content="#C8DDE3">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Rokkitt:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="estilos.css">
+<style>
+  body { background: var(--papel); }
+  main { display: grid; grid-template-columns: 1.25fr 1fr; }
+  .escena [hidden] { display: none; }
+  .versiones { position: absolute; bottom: 18px; left: 50%; translate: -50%; display: flex; border: 0; margin: 0; padding: 4px; border-radius: 10px; background: var(--tinta); color: var(--crema); }
+  .versiones label { position: relative; cursor: pointer; }
+  .versiones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .versiones span { display: grid; place-items: center; min-height: 44px; padding: 0 18px; border-radius: 7px; font-weight: 500; white-space: nowrap; }
+  .versiones :checked + span { background: var(--crema); color: var(--tinta); }
+  .versiones :focus-visible + span { outline: 3px solid var(--naranja); outline-offset: 2px; }
+  .versiones :disabled + span { opacity: .45; }
+  #estado { margin-top: 12px; }
+  @media (max-width: 760px) {
+    main { display: block; }
+    .escena { height: 64dvh; }
+    .versiones { bottom: 10px; }
+    .receta { min-height: 36dvh; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<main>
+  <div class="escena">
+    <canvas id="tres" class="tres" role="img" hidden></canvas>
+    <canvas id="dos" width="400" height="600" role="img" hidden></canvas>
+    <button type="button" class="boton" id="repetir">Repetir preparación</button>
+    <fieldset class="versiones" aria-label="Versión de la animación">
+      <label><input type="radio" name="v" value="tres" checked><span>3D</span></label>
+      <label><input type="radio" name="v" value="dos"><span>Versión actual</span></label>
+    </fieldset>
+  </div>
+  <div class="receta">
+    <header><h1 id="nombre"></h1><p class="precio" id="precio"></p></header>
+    <p id="f-nota"></p>
+    <ol id="f-pasos" aria-label="Preparación, toca un paso para verlo"></ol>
+    <p id="estado" role="status">Cargando la versión 3D…</p>
+    <p><a class="siguiente" href="index.html#cafe">Volver al menú</a></p>
+  </div>
+</main>
+<script src="recetas.js"></script>
+<script src="vaso.js"></script>
+<script src="vaso3d.js"></script>
+<script>
+(async () => {
+  const $ = s => document.querySelector(s), b = MENU.flatMap(m => m.bebidas).find(x => x.id === 'caramel-macchiato');
+  $('#nombre').textContent = b.nombre; $('#precio').textContent = `$${b.precio}`; $('#f-nota').textContent = b.nota;
+  $('#f-pasos').innerHTML = b.pasos.map(s => `<li><button type="button"><i style="background:${s.color}"></i><span>${s.nombre}</span><small>${s.cant}</small></button></li>`).join('');
+  const filas = [...$('#f-pasos').children], vasos = {};
+  let actual, Vaso3D;
+  const alCambiarPaso = n => filas.forEach((li, j) => {
+    li.className = j < n ? 'listo' : j === n ? 'activo' : '';
+    j === n ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current');
+  });
+  // Al alternar, la otra versión sigue en el mismo segundo de la preparación.
+  function mostrar(v) {
+    const T = actual?.T ?? 0, fin = actual && T >= actual.guion.total;
+    actual?.pausar();
+    for (const id of ['tres', 'dos']) $(`#${id}`).hidden = id !== v;
+    if (!vasos[v]) {
+      $(`#${v}`).setAttribute('aria-label', `${b.nombre}: ${b.pasos.map(s => s.nombre.toLowerCase()).join(', ')}`);
+      vasos[v] = new (v === 'tres' ? Vaso3D : Vaso)($(`#${v}`), b, { alCambiarPaso });
+    }
+    actual = vasos[v];
+    fin ? actual.terminar() : actual.reproducir(T);
+    $('#estado').textContent = v === 'tres' ? 'Arrastra el vaso para verlo por todos lados.' : '';
+  }
+  filas.forEach((li, n) => { li.firstElementChild.onclick = () => actual?.irA(n); });
+  $('#repetir').onclick = () => actual?.reproducir();
+  document.querySelectorAll('[name=v]').forEach(r => { r.onchange = () => mostrar(r.value); });
+
+  await Promise.race([Promise.all([document.fonts.load('700 80px Rokkitt', '911'), document.fonts.load('500 12px Lexend')]), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+  try { Vaso3D = await cargarVaso3D(b.forma); mostrar('tres'); }
+  catch (e) {
+    console.error(e);
+    $('[value=tres]').disabled = true; $('[value=dos]').checked = true; actual = null; mostrar('dos');
+    $('#estado').textContent = 'La versión 3D necesita internet y un navegador con WebGL 2. Mostramos la versión actual.';
+  }
+})();
+</script>
+</body>
+</html>

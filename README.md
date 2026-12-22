@@ -1,0 +1,101 @@
+# Menú digital, 911 Café Boutique (demo)
+
+**Ver el menú:** https://wevancio.github.io/911-cafe-menu/
+
+También abre con doble clic en `index.html`. No hay instalación ni compilación. De internet vienen las tipografías y, en tres bebidas, el 3D.
+
+Es una demo: las recetas, los precios y las notas son de muestra.
+
+| Archivo | Qué contiene |
+|---|---|
+| `recetas.js` | Bebidas, precios, notas y pasos. Es lo único que se toca para cambiar el menú |
+| `vaso.js` | El componente animado, sin dependencias |
+| `vaso3d.js` | La versión 3D del vaso, para las bebidas con `tresD: true` |
+| `app.js` | Repisas, ficha, horario y enlaces |
+| `estilos.css` | Materiales del local, tipografía, adaptación a móvil |
+| `recetas.test.js` | `node --test`: avisa si una receta desborda el vaso o usa una pieza que no existe |
+
+## De dónde sale el estilo
+
+Todo viene de su Instagram, revisado el 22 de diciembre de 2026:
+
+- **Naranja y hojas negras:** la charola. Es la portada y la base donde se para el vaso.
+- **Tablillas de madera con letras negras:** su pizarra. Es la barra de categorías y las repisas.
+- **Azulejo blanco y papel azul con sellos:** la barra y el papel de envolver. Son los muros y el fondo de la ficha.
+- **Vaso transparente con el 911 gigante, tapa y popote negro:** el protagonista.
+- **"Enjoy life, drink coffee" y la tarjeta de 10 sellos:** texto de su tarjeta de lealtad.
+
+Paleta: naranja `#E8601F`, ladrillo `#A8371D`, tinta `#24110A`, crema `#FFF7EA`, papel `#C8DDE3`, pino `#123F2F`, madera `#DFB588`.
+Tipografía: Rokkitt (slab, como los números del logo) y Lexend (ancha, como las letras de la pizarra).
+
+## Direcciones que se compararon
+
+Las referencias se ubicaron por búsqueda y sirvieron para orientar, no se copió ninguna.
+
+1. **La barra del 911 (elegida).** Los vasos viven en la repisa del local y cada uno se prepara al abrirlo.
+2. **Vaso editorial.** Fondo liso, foto grande y mucho aire, como [Coffee Collective](https://www.awwwards.com/sites/coffee-collective). Elegante, pero borra el carácter de la marca y pide fotos profesionales.
+3. **Relato con scroll.** Del grano al vaso, como [Cafés Oquendo](https://www.awwwards.com/sites/cafes-oquendo). Bueno para un sitio de marca, lento para pedir desde un QR.
+4. **Ilustración animada.** Vaso plano tipo sticker, como [Animated Iced Coffee](https://dribbble.com/shots/604512-Animated-Iced-Coffee). Ligera, pero sin capas ni cristal creíbles.
+
+## Decisiones de movimiento
+
+- **El vaso es una función del tiempo.** `dibujar(T)` pinta el cuadro del segundo T. Repetir, saltar a un paso, la miniatura y el movimiento reducido usan el mismo código, y no quedan animaciones colgadas.
+- **Canvas 2D en lugar de GSAP.** Hay un solo reloj que animar, así que la librería no aportaba. Si el proyecto ya usa GSAP, puede mover ese reloj: `gsap.to(vaso, { T: vaso.guion.total, ease: 'none', onUpdate: () => vaso.pintar() })`.
+- **Física contenida.** Lo sólido cae con gravedad y rebota 4 px una vez. El líquido se mece 3 px y se calma. El hielo flota cuando sube el nivel.
+- **Firma.** El vaso se prepara de espaldas, con el 911 al revés a través del cristal. Al cerrar la tapa gira y muestra el frente.
+- **Movimiento reducido.** Aparece la bebida terminada. Tocar un paso muestra ese momento, sin animar.
+
+## Técnica por tipo de bebida
+
+| Bebida | Recurso |
+|---|---|
+| Lattes fríos, macchiato, matcha | Capas con degradado y `vetas`, los hilos que bajan a la leche |
+| Latte y chai calientes, jamaica | `mezcla`: las capas se funden en un solo color |
+| Frappés, malteadas, smoothies | Chorro grueso, `grano` y salsa en la pared del vaso |
+| Boba | Perlas apiladas antes del líquido |
+| Tónicos y sodas | Líquido translúcido (`a`) con burbujas (`gas`) |
+
+Lottie o video transparente solo valen la pena para una bebida estrella con realismo fotográfico: pesan más y no se editan desde los datos.
+
+## Usarlo en React o Next.js
+
+```jsx
+useEffect(() => {
+  const vaso = new Vaso(ref.current, bebida, { alCambiarPaso: setPaso });
+  vaso.reproducir();
+  return () => vaso.destruir();
+}, [bebida]);
+```
+
+Carga `vaso.js` solo en el cliente. El canvas necesita ancho por CSS y `aspect-ratio: 2 / 3`.
+
+## Assets para la versión final
+
+La demo no usa ninguna imagen: todo está dibujado en código.
+
+- [ ] Logo original en **SVG** (el de la demo está reconstruido con tipografía)
+- [ ] Impresión del vaso en **SVG**, para reemplazar el 911 dibujado
+- [ ] Patrón de hojas de la charola en **SVG**
+- [ ] Fotos de alimentos, si se agregan, en **WebP** de 800 px y menos de 80 KB
+- [ ] **PNG** solo para la imagen al compartir el enlace, 1200 × 630
+- [ ] Menú, precios y gramajes reales
+
+## Rendimiento en móvil
+
+- [x] Un solo vaso animado a la vez. Los 18 de la repisa se dibujan una vez y quedan fijos
+- [x] Resolución limitada a 2x
+- [x] La animación se detiene al terminar y al cerrar la ficha
+- [x] Si la pestaña se oculta, retoma donde iba
+- [ ] Alojar las tipografías en el propio sitio
+- [ ] Probar en un Android de gama baja y en un iPhone reales
+
+## Bebidas en 3D
+
+Latte, Caramel Macchiato y Cold Brew se ven en 3D dentro de su ficha. Las demás usan `vaso.js`. Ambas versiones comparten receta y reloj: `vaso3d.js` hereda de `Vaso` y solo cambia cómo se pinta cada cuadro.
+
+- **Activarlo en otra bebida:** `tresD: true` en `recetas.js`. `node --test` avisa si algún paso aún no existe en 3D.
+- **Pasos disponibles:** vierte (botella, jarra, shot), hielo, salsa en la pared, hilo de salsa y latte art. Faltan crema batida, polvos, fruta, tapioca, galleta y los demás utensilios.
+- **Líquido:** un shader recorre el interior del vaso y suma lo que absorbe cada capa. De ahí salen los hilos de espresso y de crema.
+- **Carga:** Three.js 0.170 (unos 200 KB, desde jsDelivr) se descarga hasta abrir una de estas bebidas. Si falla, tarda más de 6 segundos o no hay WebGL 2, entra la versión 2D.
+- **Rendimiento:** si baja de 40 cuadros por segundo, reduce la resolución. Falta medirlo en celulares reales.
+- **Comparar versiones:** `prototipo-3d.html` alterna 3D y 2D del Caramel Macchiato en el mismo segundo.

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menú de 911 Café Boutique (demo)</title>
+<meta name="description" content="Menú digital de 911 Café Boutique. Elige una bebida y mira cómo se prepara.">
+<meta name="theme-color" content="#E8601F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23E8601F'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='10' fill='%23FFF7EA'/%3E%3Cpath d='M18 6c-5 6 3 14-3 20' fill='none' stroke='%23E8601F' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Rokkitt:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="estilos.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="barra">
+  <div class="logo" role="img" aria-label="911 Café Boutique">
+    <b>911</b>
+    <span>CAFÉ <svg viewBox="0 0 12 16" width="9" height="12"><path d="M6 0C10 0 12 4 12 8s-2 8-6 8-6-4-6-8 2-8 6-8Z" fill="currentColor"/><path d="M7 0C3 5 9 10 5 16" fill="none" stroke="#E8601F" stroke-width="1.6"/></svg> BOUTIQUE</span>
+  </div>
+  <p id="horario"></p>
+</header>
+
+<main>
+  <section class="portada">
+    <div class="texto">
+      <h1>Enjoy life,<br>drink coffee</h1>
+      <p>Elige una bebida y te enseñamos cómo se prepara, capa por capa.</p>
+      <a class="boton" href="#menu">Ver el menú</a>
+    </div>
+    <a class="destacada" href="#caramel-macchiato" aria-label="Caramel Macchiato, ver preparación">
+      <canvas id="vaso-portada" width="400" height="600"></canvas>
+    </a>
+  </section>
+
+  <nav class="tablillas" id="menu" aria-label="Categorías"></nav>
+  <div id="secciones"></div>
+</main>
+
+<footer class="pie">
+  <div class="tarjeta">
+    <p class="grande">Un café gratis, para una persona leal</p>
+    <ol aria-label="Tarjeta de 10 sellos"></ol>
+    <p>Completa los sellos y llévate un café gratis en tu 10ma compra.</p>
+  </div>
+  <div class="datos">
+    <h2>Horario</h2>
+    <dl>
+      <div><dt>Lunes a viernes</dt><dd>9:00 a.m. a 9:00 p.m.</dd></div>
+      <div><dt>Sábado</dt><dd>10:00 a.m. a 9:00 p.m.</dd></div>
+      <div><dt>Domingo</dt><dd>11:00 a.m. a 8:00 p.m.</dd></div>
+    </dl>
+    <p><a href="https://www.instagram.com/911cafeboutique">@911cafeboutique en Instagram</a></p>
+    <p class="aviso">Demo. Las recetas, los precios y las notas son de muestra.</p>
+  </div>
+</footer>
+
+<dialog id="ficha" aria-labelledby="f-nombre">
+  <div class="escena">
+    <canvas id="vaso-ficha" width="400" height="600" role="img"></canvas>
+    <button type="button" class="boton" id="repetir">Repetir preparación</button>
+  </div>
+  <div class="receta">
+    <header>
+      <h2 id="f-nombre" tabindex="-1"></h2>
+      <p id="f-precio" class="precio"></p>
+    </header>
+    <p id="f-nota"></p>
+    <ol id="f-pasos" aria-label="Preparación, toca un paso para verlo"></ol>
+    <p id="f-estado" role="status"></p>
+    <p><a id="f-sig" class="siguiente"></a></p>
+  </div>
+  <button type="button" class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+</dialog>
+
+<script src="recetas.js"></script>
+<script src="vaso.js"></script>
+<script src="vaso3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
