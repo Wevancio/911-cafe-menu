@@ -8,12 +8,31 @@ Es una demo: las recetas, los precios y las notas son de muestra.
 
 | Archivo | Qué contiene |
 |---|---|
-| `recetas.js` | Bebidas, precios, notas y pasos. Es lo único que se toca para cambiar el menú |
+| `recetas.js` | Bebidas, precios, notas, extras, horario y número de WhatsApp. Es lo único que se toca para cambiar el menú |
+| `pedido.js` | Reglas del pedido: precios con extras, horas para recoger y mensaje de WhatsApp |
 | `vaso.js` | El componente animado, sin dependencias |
 | `vaso3d.js` | La versión 3D del vaso, para las bebidas con `tresD: true` |
 | `app.js` | Repisas, ficha, horario y enlaces |
 | `estilos.css` | Materiales del local, tipografía, adaptación a móvil |
-| `recetas.test.js` | `node --test`: avisa si una receta desborda el vaso o usa una pieza que no existe |
+| `recetas.test.js`, `pedido.test.js` | `node --test`: avisan si una receta no se puede dibujar o si una cuenta, un horario o el mensaje salen mal |
+
+## Cómo vende
+
+| Qué hace | Por qué |
+|---|---|
+| Botón + en cada bebida y "Agregar" siempre visible en la ficha | [55% pide a menos de 15 minutos de decidirlo](https://baymard.com/research-articles/food-delivery-and-takeout-quantitative-ux-insights-2026): el camino debe ser corto |
+| Leche y extras en la misma ficha, con su precio | En ese estudio, 1 de cada 2 agrega extras y 54% dejaría un pedido por cargos inesperados |
+| "Cambiar" dentro del pedido | Si no se puede editar, [la gente cree que debe borrar y empezar de nuevo](https://baymard.com/blog/food-delivery-takeout-launch) |
+| La nota dice a qué sabe y luego bromea | [Un experimento en cafés](https://www.wri.org/research/language-sustainable-diets-field-study-exploring-impact-renaming-vegetarian-dishes-uk-cafe) vendió más con nombres evocadores |
+| "Lo mismo de la otra vez" y recordatorio del sello | Decisión de diseño, sin estudio detrás: que volver a pedir tome un toque |
+
+No hay etiquetas de "más pedido". [Suben la demanda de 13 a 20%](https://isps.yale.edu/research/publications/isps09-029), pero en ese estudio salían de ventas reales. Con los datos de la cafetería se pueden agregar.
+
+## Pasar de demo a oficial
+
+1. Poner en `recetas.js` sus bebidas, precios, extras y sabores de temporada.
+2. Escribir el número en `WHATSAPP`. Mientras esté vacío, WhatsApp deja elegir el contacto y nada le llega a la cafetería.
+3. Quitar de `index.html` la línea `noindex` y las palabras "demo".
 
 ## De dónde sale el estilo
 

@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Menú de 911 Café Boutique (demo)</title>
-<meta name="description" content="Menú digital de 911 Café Boutique. Elige una bebida y mira cómo se prepara.">
+<meta name="description" content="Elige tu bebida, mira cómo se prepara y pídela para recoger.">
+<!-- Demo con precios de muestra: que no la encuentren los clientes en Google. Quitar al hacerla oficial. -->
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wevancio.github.io/911-cafe-menu/">
+<meta property="og:title" content="Menú de 911 Café Boutique (demo)">
+<meta property="og:description" content="Elige tu bebida, mira cómo se prepara y pídela para recoger.">
+<meta property="og:image" content="https://wevancio.github.io/911-cafe-menu/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#E8601F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23E8601F'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='10' fill='%23FFF7EA'/%3E%3Cpath d='M18 6c-5 6 3 14-3 20' fill='none' stroke='%23E8601F' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,11 +40,15 @@
   <section class="portada">
     <div class="texto">
       <h1>Enjoy life,<br>drink coffee</h1>
-      <p>Elige una bebida y te enseñamos cómo se prepara, capa por capa.</p>
-      <a class="boton" href="#menu">Ver el menú</a>
+      <p>Elige tu bebida, mira cómo se prepara y pídela para recoger.</p>
+      <div class="acciones">
+        <a class="boton" href="#menu">Empezar mi pedido</a>
+        <button type="button" class="boton claro" id="repite" hidden></button>
+      </div>
     </div>
-    <a class="destacada" href="#caramel-macchiato" aria-label="Caramel Macchiato, ver preparación">
+    <a class="destacada" href="#caramel-macchiato" aria-label="Caramel Macchiato, ver y pedir">
       <canvas id="vaso-portada" width="400" height="600"></canvas>
+      <span class="etiqueta" id="etiqueta"></span>
     </a>
   </section>
 
@@ -57,7 +69,10 @@
       <div><dt>Sábado</dt><dd>10:00 a.m. a 9:00 p.m.</dd></div>
       <div><dt>Domingo</dt><dd>11:00 a.m. a 8:00 p.m.</dd></div>
     </dl>
-    <p><a href="https://www.instagram.com/911cafeboutique">@911cafeboutique en Instagram</a></p>
+    <p class="enlaces">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=911+Caf%C3%A9+Boutique+Nogales+Sonora" target="_blank" rel="noopener">Cómo llegar</a>
+      <a href="https://www.instagram.com/911cafeboutique" target="_blank" rel="noopener">Instagram</a>
+    </p>
     <p class="aviso">Demo. Las recetas, los precios y las notas son de muestra.</p>
   </div>
 </footer>
@@ -66,6 +81,7 @@
   <div class="escena">
     <canvas id="vaso-ficha" width="400" height="600" role="img"></canvas>
     <button type="button" class="boton" id="repetir">Repetir preparación</button>
+    <p id="f-paso" aria-hidden="true"></p>
   </div>
   <div class="receta">
     <header>
@@ -73,14 +89,45 @@
       <p id="f-precio" class="precio"></p>
     </header>
     <p id="f-nota"></p>
+    <form id="f-gusto"></form>
+    <h3>Así se prepara</h3>
     <ol id="f-pasos" aria-label="Preparación, toca un paso para verlo"></ol>
     <p id="f-estado" role="status"></p>
     <p><a id="f-sig" class="siguiente"></a></p>
+    <div class="compra">
+      <div class="cuenta" role="group" aria-label="Cantidad">
+        <button type="button" id="f-menos" aria-label="Uno menos">−</button><output id="f-cant">1</output><button type="button" id="f-mas" aria-label="Uno más">+</button>
+      </div>
+      <button type="button" class="boton pide" id="f-agregar"></button>
+    </div>
   </div>
   <button type="button" class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 </dialog>
 
+<a id="barra-pedido" href="#pedido" hidden><span id="b-piezas"></span><b>Ver pedido</b><span id="b-total"></span></a>
+<p id="aviso" role="status"></p>
+
+<dialog id="pedido" aria-labelledby="p-titulo">
+  <form id="comanda">
+    <h2 id="p-titulo" tabindex="-1">Tu pedido</h2>
+    <p id="p-vacio">Todavía no eliges nada. <a href="#menu" id="p-menu">Ver el menú</a></p>
+    <div id="p-lleno">
+      <ul id="p-lineas"></ul>
+      <ul id="p-acompana" aria-label="Para acompañar"></ul>
+      <p class="total"><span>Total</span><b id="p-total"></b></p>
+      <label>¿A nombre de quién?<input name="nombre" required maxlength="40" autocomplete="given-name" enterkeyhint="done"></label>
+      <label>¿A qué hora pasas?<select name="hora"></select></label>
+      <button class="boton pide">Enviar pedido por WhatsApp</button>
+      <p id="p-nota"></p>
+      <p id="p-enviado" role="status" hidden>Se abrió WhatsApp. Falta que presiones enviar allá. <button type="button" id="p-otro">Empezar otro pedido</button></p>
+      <p class="sello">Pide tu sello al recoger: en tu 10ma compra, el café es gratis.</p>
+    </div>
+  </form>
+  <button type="button" class="cerrar" aria-label="Cerrar pedido"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+</dialog>
+
 <script src="recetas.js"></script>
+<script src="pedido.js"></script>
 <script src="vaso.js"></script>
 <script src="vaso3d.js"></script>
 <script src="app.js"></script>
