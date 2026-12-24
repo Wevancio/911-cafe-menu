@@ -59,52 +59,10 @@ async function crear(forma) {
     return t;
   }
 
-  const charola = () => {
-    const t = lienzo(1024, 574, (c, w) => {
-      c.fillStyle = '#C64E14'; c.fillRect(0, 0, w, 574); c.scale(w / 150, w / 150);
-      c.fillStyle = '#1E0E08';
-      for (const d of ['M8 62C14 38 34 28 56 30 50 52 32 66 8 62Z', 'M70 20C80 4 100 0 116 8 106 24 88 30 70 20Z', 'M92 74C90 54 104 40 124 38 128 58 114 74 92 74Z']) c.fill(new Path2D(d));
-      for (const [x, y, r] of [[68, 56, 6], [138, 22, 5], [28, 14, 5]]) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
-      c.lineWidth = 2; c.strokeStyle = '#C64E14'; c.stroke(new Path2D('M14 59C26 50 38 42 50 34M76 18C88 16 100 12 110 9M96 70C104 60 112 50 121 42'));
-      c.lineWidth = 3.4; c.lineCap = 'round'; c.strokeStyle = '#1E0E08'; c.stroke(new Path2D('M58 80C76 76 82 64 78 48M132 80C146 70 148 54 140 44M36 8C46 4 54 8 56 16'));
-    });
-    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 16);
-    return t;
-  };
-
-  /* Pared azul del local fuera de foco. */
-  const pared = () => lienzo(2048, 368, (c, w, h) => {
-    const q = c.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#9DBDC7'); q.addColorStop(0.7, '#BCD3DA'); q.addColorStop(1, '#C9DDE2');
-    c.fillStyle = q; c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 170; i++) {
-      const x = azar(i) * w, y = azar(i + 200) * h, R = 10 + azar(i + 400) * 24, g = c.createRadialGradient(x, y, 0, x, y, R);
-      const t = ['112,160,175', '240,249,250', '255,214,165'][i % 3];
-      g.addColorStop(0, `rgba(${t},.3)`); g.addColorStop(0.7, `rgba(${t},.2)`); g.addColorStop(1, `rgba(${t},0)`);
-      c.fillStyle = g; c.fillRect(x - R, y - R, 2 * R, 2 * R);
-    }
-  });
-
   const impreso = () => lienzo(2048, 560, (c, w) => {
     c.fillStyle = '#fff'; c.textAlign = 'center';
-    c.font = '700 560px Rokkitt, Rockwell, serif'; c.fillText('911', w / 2, 370);
-    c.font = '500 46px Lexend, sans-serif'; c.letterSpacing = '8px'; c.fillText('enjoy life  •  drink coffee', w / 2, 470);
+    c.font = '700 280px Rokkitt, Rockwell, serif'; c.fillText('911', w / 2, 350);
   });
-
-  /* Enfoque de cámara: la charola se desenfoca al alejarse del vaso y se funde con la pared. */
-  const matCharola = () => {
-    const m = new THREE.MeshPhysicalMaterial({ map: charola(), roughness: 0.45, clearcoat: 0.3, clearcoatRoughness: 0.35, envMapIntensity: 0.3 });
-    m.onBeforeCompile = s => {
-      s.fragmentShader = s.fragmentShader
-        .replace('#include <map_fragment>', `vec2 suelo = (vMapUv - vec2(4.5, 8.)) * vec2(18.9, 10.6);
-          float foco = max(0., length(suelo) - 5.5);
-          vec4 tela = vec4(0.);
-          float br = min(foco * .0052, .11);
-          for (int i = 0; i < 16; i++) { float a = float(i) * 2.399963, q = sqrt((float(i) + .5) / 16.); tela += texture2D(map, vMapUv + vec2(cos(a), sin(a) * 1.78) * q * br, min(foco * .3, 5.)); }
-          diffuseColor *= tela / 16.;`)
-        .replace('#include <opaque_fragment>', '#include <opaque_fragment>\n gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(.584, .723, .76), smoothstep(14., 58., length(suelo)));');
-    };
-    return m;
-  };
 
   /* Hojita: rojo = pétalos, azul = la línea que los une. El shader los va descubriendo. */
   const hojita = () => lienzo(512, 512, c => {
@@ -150,7 +108,7 @@ async function crear(forma) {
     caja(60, 40, 60, 0, 0, 0, new THREE.Color(0.4, 0.4, 0.39), THREE.BackSide);
     const luz = v => new THREE.Color(v, v * 0.97, v * 0.92);
     caja(7, 22, 0.2, -20, 6, 13, luz(9)); caja(3, 22, 0.2, 22, 5, 9, luz(7)); caja(22, 9, 0.2, 0, 19, 4, luz(5));
-    caja(2.4, 18, 0.2, 13, 4, -22, luz(6)); caja(3, 26, 0.2, -11, 4, 18, luz(0.02)); caja(3, 26, 0.2, 17, 4, 15, luz(0.02)); caja(60, 0.2, 60, 0, -14, 0, new THREE.Color(0.75, 0.27, 0.07));
+    caja(2.4, 18, 0.2, 13, 4, -22, luz(6)); caja(3, 26, 0.2, -11, 4, 18, luz(0.02)); caja(3, 26, 0.2, 17, 4, 15, luz(0.02)); caja(60, 0.2, 60, 0, -14, 0, new THREE.Color(0.6, 0.62, 0.62));
     const pm = new THREE.PMREMGenerator(renderer), t = pm.fromScene(e, 0.012).texture; pm.dispose();
     e.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
     return t;
@@ -346,14 +304,14 @@ async function crear(forma) {
       luz.shadow.mapSize.set(1024, 1024); luz.shadow.radius = 9; luz.shadow.bias = -0.0008; luz.shadow.intensity = 0.9;
       Object.assign(luz.shadow.camera, { left: -14, right: 14, top: 22, bottom: -12, far: 60 }); luz.target.position.set(0, 5, 0); e.add(luz, luz.target);
 
-      const mesa = new THREE.Mesh(new THREE.PlaneGeometry(170, 170), matCharola());
+      const mesa = new THREE.Mesh(new THREE.PlaneGeometry(170, 170), new THREE.ShadowMaterial({ color: '#24110A', opacity: 0.1 }));
       mesa.rotation.x = -Math.PI / 2; mesa.receiveShadow = true; e.add(mesa);
-      const muro = new THREE.Mesh(new THREE.CylinderGeometry(62, 62, 70, 64, 1, true), new THREE.MeshBasicMaterial({ map: pared(), side: THREE.BackSide })); muro.position.y = 34; e.add(muro);
+      e.background = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--papel').trim());   // fondo infinito, igual al de la página
       const mancha = (color, op, w, h, x, z) => {
         const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op, depthWrite: false, alphaMap: lienzo(128, 128, c => { const q = c.createRadialGradient(64, 64, 8, 64, 64, 64); q.addColorStop(0, '#fff'); q.addColorStop(0.45, '#999'); q.addColorStop(1, '#000'); c.fillStyle = q; c.fillRect(0, 0, 128, 128); }) }));
         m.rotation.x = -Math.PI / 2; m.position.set(x, 0.02, z); m.renderOrder = -1; e.add(m); return m;
       };
-      mancha('#1A0702', 0.95, 11.5, 9.5, 0.9, -0.5); mancha('#120401', 0.9, 7.4, 7.2, 0.1, 0);
+      mancha('#24110A', 0.3, 11.5, 9.5, 0.9, -0.5); mancha('#24110A', 0.45, 7.4, 7.2, 0.1, 0);
       this.reflejo = mancha('#FFC27A', 0, 7, 5, 4.6, -2.2);                 // luz que atraviesa la bebida
 
       // Todo lo que gira junto

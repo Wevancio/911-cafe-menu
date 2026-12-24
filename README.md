@@ -36,22 +36,24 @@ No hay etiquetas de "más pedido". [Suben la demanda de 13 a 20%](https://isps.y
 
 ## De dónde sale el estilo
 
-Todo viene de su Instagram, revisado el 22 de diciembre de 2026:
+Un solo color fuerte y nada que compita con la bebida. Lo que se conserva viene de su Instagram, revisado el 22 de diciembre de 2026:
 
-- **Naranja y hojas negras:** la charola. Es la portada y la base donde se para el vaso.
-- **Tablillas de madera con letras negras:** su pizarra. Es la barra de categorías y las repisas.
-- **Azulejo blanco y papel azul con sellos:** la barra y el papel de envolver. Son los muros y el fondo de la ficha.
-- **Vaso transparente con el 911 gigante, tapa y popote negro:** el protagonista.
-- **"Enjoy life, drink coffee" y la tarjeta de 10 sellos:** texto de su tarjeta de lealtad.
+- **Naranja:** el de su charola. Es la portada, el pie y todo lo que sirve para comprar.
+- **Papel azul:** el de su envoltura, muy claro y sin sellos. Es el fondo donde se paran las bebidas.
+- **La repisa:** quedó en una línea, el borde donde el azul se vuelve blanco.
+- **Vaso con el 911, tapa y popote negro:** el logo va más chico que en el vaso real para que se vean las capas.
+- **"Enjoy life, drink coffee" y los 10 sellos:** texto de su tarjeta de lealtad.
 
-Paleta: naranja `#E8601F`, ladrillo `#A8371D`, tinta `#24110A`, crema `#FFF7EA`, papel `#C8DDE3`, pino `#123F2F`, madera `#DFB588`.
-Tipografía: Rokkitt (slab, como los números del logo) y Lexend (ancha, como las letras de la pizarra).
+La primera versión también usaba hojas, azulejo, madera, sellos y seis colores de fondo. Se quitaron porque distraían del producto.
+
+Paleta: naranja `#E8601F`, papel `#E3EDF0`, blanco `#FFFFFF`, tinta `#24110A`.
+Tipografía: Rokkitt (slab, como los números del logo) y Lexend (ancha, como las letras de su pizarra).
 
 ## Direcciones que se compararon
 
 Las referencias se ubicaron por búsqueda y sirvieron para orientar, no se copió ninguna.
 
-1. **La barra del 911 (elegida).** Los vasos viven en la repisa del local y cada uno se prepara al abrirlo.
+1. **La barra del 911 (elegida).** Los vasos viven en una repisa y cada uno se prepara al abrirlo. Hoy con el fondo liso de la opción 2.
 2. **Vaso editorial.** Fondo liso, foto grande y mucho aire, como [Coffee Collective](https://www.awwwards.com/sites/coffee-collective). Elegante, pero borra el carácter de la marca y pide fotos profesionales.
 3. **Relato con scroll.** Del grano al vaso, como [Cafés Oquendo](https://www.awwwards.com/sites/cafes-oquendo). Bueno para un sitio de marca, lento para pedir desde un QR.
 4. **Ilustración animada.** Vaso plano tipo sticker, como [Animated Iced Coffee](https://dribbble.com/shots/604512-Animated-Iced-Coffee). Ligera, pero sin capas ni cristal creíbles.
@@ -94,7 +96,6 @@ La demo no usa ninguna imagen: todo está dibujado en código.
 
 - [ ] Logo original en **SVG** (el de la demo está reconstruido con tipografía)
 - [ ] Impresión del vaso en **SVG**, para reemplazar el 911 dibujado
-- [ ] Patrón de hojas de la charola en **SVG**
 - [ ] Fotos de alimentos, si se agregan, en **WebP** de 800 px y menos de 80 KB
 - [ ] **PNG** solo para la imagen al compartir el enlace, 1200 × 630
 - [ ] Menú, precios y gramajes reales

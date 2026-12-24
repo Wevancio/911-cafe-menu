@@ -8,18 +8,19 @@
   const lee = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   let lineas = Pedido.limpia(lee('911-pedido'));
 
-  $('.tablillas').innerHTML = MENU.map(m => `<a href="#${m.id}">${m.titulo}</a>`).join('');
+  const sabor = b => b.nota.split('. ')[0].replace(/\.$/, '');   // la nota dice primero a qué sabe
+
+  $('.categorias').innerHTML = MENU.map(m => `<a href="#${m.id}">${m.titulo}</a>`).join('');
   $('#secciones').innerHTML = MENU.map(m => `
-    <section class="repisa ${m.muro}" id="${m.id}">
+    <section class="repisa" id="${m.id}">
       <h2>${m.titulo}</h2>
       <ul>${m.bebidas.map(b => `
         <li><a href="#${b.id}">
-          <canvas data-id="${b.id}" width="244" height="522"></canvas>
-          <span class="rotulo"><span class="nombre">${b.nombre}</span><span class="precio">${pesos(b.precio)}</span></span>
+          <span class="foto"><canvas data-id="${b.id}" width="244" height="522"></canvas></span>
+          <span class="rotulo"><span class="nombre">${b.nombre}</span><span class="sabor">${sabor(b)}</span><span class="precio">${pesos(b.precio)}</span></span>
         </a><button type="button" class="mas" data-suma="${b.id}"></button></li>`).join('')}
       </ul>
     </section>`).join('');
-  $('.tarjeta ol').innerHTML = Array.from({ length: 10 }, (_, i) => `<li>${i === 9 ? 'Café gratis' : ''}</li>`).join('');
 
   const miniaturas = (donde = 'body') => document.querySelectorAll(`${donde} canvas[data-id]`)
     .forEach(c => Vaso.miniatura(c, bebidas.find(b => b.id === c.dataset.id)));
@@ -29,7 +30,7 @@
   /* Pedido */
   const nombre = l => Pedido.productos.get(l.id).nombre;
   const CREPA = '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M3 22C4 9 24 3 40 7 52 10 58 18 57 25L24 57C20 59 17 57 16 53Z" fill="#D99A50"/><path d="M3 22C4 9 24 3 40 7 48 9 53 13 55 18 44 15 32 20 27 30L19 56C17 56 16 55 16 53Z" fill="#F3CF93"/><path d="M27 30C32 20 44 15 55 18" fill="none" stroke="#B9783A" stroke-width="1.6"/><g fill="#C98A45"><circle cx="15" cy="20" r="2"/><circle cx="27" cy="13" r="1.6"/><circle cx="17" cy="35" r="1.7"/><circle cx="41" cy="30" r="1.8"/></g><path d="M8 25L22 10 18 33 35 9 26 44 47 12 34 44 54 21" fill="none" stroke="#3E1F14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
-  const dibujo = id => bebidas.some(b => b.id === id) ? `<canvas data-id="${id}" aria-hidden="true"></canvas>` : CREPA;
+  const dibujo = id => { const b = bebidas.find(x => x.id === id); return b ? `<canvas data-id="${id}" class="${b.forma}" aria-hidden="true"></canvas>` : CREPA; };
 
   function pintarPedido() {
     const n = Pedido.piezas(lineas), total = pesos(Pedido.total(lineas));
@@ -151,18 +152,15 @@
         if (mio !== turno) return;
         console.warn(e); c = lienzo(false);
       }
-      estado.textContent = vaso ? 'Arrastra la bebida para verla por todos lados.' : '';
+      estado.textContent = vaso ? 'Arrástrala para verla por todos lados' : '';
     }
     vaso ??= new Vaso(c, b, opciones);
     vaso.reproducir();
   }
   function abrir(b) {
-    const i = bebidas.indexOf(b), sig = bebidas[(i + 1) % bebidas.length];
     $('#f-nombre').textContent = b.nombre;
     $('#f-precio').textContent = pesos(b.precio);
     $('#f-nota').textContent = b.nota;
-    $('#f-sig').textContent = `Sigue: ${sig.nombre}`;
-    $('#f-sig').href = `#${sig.id}`;
     $('#vaso-ficha').setAttribute('aria-label', `${b.nombre}: ${b.pasos.map(s => s.nombre.toLowerCase()).join(', ')}`);
     $('#f-pasos').innerHTML = b.pasos.map(s => `
       <li><button type="button"><i style="background:${s.color}"></i><span>${s.nombre}</span><small>${s.cant}</small></button></li>`).join('');
@@ -203,7 +201,7 @@
     const a = e.target.closest('a[href^="#"]'), id = a?.hash.slice(1);
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || !(id === 'pedido' || bebidas.some(b => b.id === id))) return;
     e.preventDefault();
-    if (a.id === 'f-sig') { history.replaceState(history.state, '', a.href); ruta(); } else ir(id);
+    ir(id);
   });
   $('#repetir').onclick = () => vaso?.reproducir();
   document.querySelectorAll('.cerrar').forEach(b => { b.onclick = cerrar; });
@@ -214,7 +212,7 @@
   /* Categoría visible en la barra */
   const espia = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    document.querySelectorAll('.tablillas a').forEach(a => {
+    document.querySelectorAll('.categorias a').forEach(a => {
       const si = a.hash === `#${e.target.id}`;
       a.toggleAttribute('aria-current', si);
       if (si) a.parentElement.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
@@ -223,7 +221,9 @@
   document.querySelectorAll('.repisa').forEach(s => espia.observe(s));
 
   const estrella = bebidas.find(b => b.id === 'caramel-macchiato');
-  $('#etiqueta').innerHTML = `${estrella.nombre} <b>${pesos(estrella.precio)}</b>`;
+  $('#estrella').innerHTML = `<b>${estrella.nombre}</b> ${sabor(estrella)}. Pídelo aquí y pasa a recogerlo.`;
+  $('#pide-estrella').textContent = `Agregar ${pesos(estrella.precio)}`;
+  $('#pide-estrella').onclick = () => agregar(Pedido.linea(estrella.id), null);
   pintarPedido();
 
   let ancho = innerWidth;

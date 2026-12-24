@@ -41,7 +41,16 @@ const crema = { tipo: 'crema', nombre: 'Crema batida', cant: '40 g', color: '#FF
 
 globalThis.MENU = [
   {
-    id: 'cafe', titulo: 'Café', muro: 'azulejo', extras: true, bebidas: [
+    id: 'cafe', titulo: 'Café', extras: true, bebidas: [
+      {
+        id: 'cold-brew', nombre: 'Cold Brew', precio: 72, forma: 'frio', tapa: 'plana', tresD: true,
+        nota: 'Intenso, poco ácido y con crema dulce. Café lento para gente con prisa.',
+        pasos: [
+          hielo(10),
+          { tipo: 'vierte', con: 'jarra', nombre: 'Cold brew', cant: '260 ml', alto: 0.66, color: '#2B140B' },
+          { tipo: 'vierte', con: 'jarra', nombre: 'Crema dulce', cant: '50 ml', alto: 0.16, color: '#F0DDC2', vetas: true },
+        ],
+      },
       {
         id: 'latte', nombre: 'Latte', precio: 65, forma: 'taza', tresD: true,
         nota: 'Espresso suave con mucha leche cremosa. El de siempre, con hojita arriba.',
@@ -62,19 +71,10 @@ globalThis.MENU = [
           { tipo: 'hilo', nombre: 'Caramelo', cant: '10 ml', color: '#D98324' },
         ],
       },
-      {
-        id: 'cold-brew', nombre: 'Cold Brew', precio: 72, forma: 'frio', tapa: 'plana', tresD: true,
-        nota: 'Intenso, poco ácido y con crema dulce. Café lento para gente con prisa.',
-        pasos: [
-          hielo(10),
-          { tipo: 'vierte', con: 'jarra', nombre: 'Cold brew', cant: '260 ml', alto: 0.66, color: '#2B140B' },
-          { tipo: 'vierte', con: 'jarra', nombre: 'Crema dulce', cant: '50 ml', alto: 0.16, color: '#F0DDC2', vetas: true },
-        ],
-      },
     ],
   },
   {
-    id: 'temporada', titulo: 'Temporada', muro: 'pino', extras: true, bebidas: [
+    id: 'temporada', titulo: 'Temporada', extras: true, bebidas: [
       {
         id: 'pumpkin-spice-latte', nombre: 'Pumpkin Spice Latte', precio: 89, forma: 'frio', tapa: 'domo',
         nota: 'Calabaza, canela y espresso con crema batida. Sabe a suéter.',
@@ -108,7 +108,7 @@ globalThis.MENU = [
     ],
   },
   {
-    id: 'matcha-chai', titulo: 'Matcha y chai', muro: 'papel', extras: true, bebidas: [
+    id: 'matcha-chai', titulo: 'Matcha y chai', extras: true, bebidas: [
       {
         id: 'matcha-latte', nombre: 'Matcha Latte', precio: 85, forma: 'frio', tapa: 'plana',
         nota: 'Matcha batido sobre leche fría. Sí, te ponemos hasta la última gotita.',
@@ -139,7 +139,7 @@ globalThis.MENU = [
     ],
   },
   {
-    id: 'frappe-malteada', titulo: 'Frappé y malteada', muro: 'naranja', bebidas: [
+    id: 'frappe-malteada', titulo: 'Frappé y malteada', bebidas: [
       {
         id: 'frappe-moka', nombre: 'Frappé Moka', precio: 88, forma: 'frio', tapa: 'domo',
         nota: 'Espresso con chocolate, bien frío y con crema. Café que se disfrazó de postre.',
@@ -173,7 +173,7 @@ globalThis.MENU = [
     ],
   },
   {
-    id: 'smoothie-boba', titulo: 'Smoothie y boba', muro: 'azulejo', bebidas: [
+    id: 'smoothie-boba', titulo: 'Smoothie y boba', bebidas: [
       {
         id: 'smoothie-mango-fresa', nombre: 'Smoothie Mango Fresa', precio: 86, forma: 'frio', tapa: 'plana',
         nota: 'Fresa abajo, mango arriba y nada de café. Para no elegir bando.',
@@ -206,7 +206,7 @@ globalThis.MENU = [
     ],
   },
   {
-    id: 'tonicos-sodas', titulo: 'Tónicos, sodas y aguas', muro: 'ladrillo', bebidas: [
+    id: 'tonicos-sodas', titulo: 'Tónicos, sodas y aguas', bebidas: [
       {
         id: 'espresso-tonic', nombre: 'Espresso Tonic', precio: 78, forma: 'frio', tapa: 'plana',
         nota: 'Espresso, tónica y naranja: amargo y fresco. Burbujas que quitan el sueño.',

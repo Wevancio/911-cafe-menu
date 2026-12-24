@@ -28,8 +28,8 @@
   const BLANCO = [255, 255, 255], NEGRO = [35, 14, 4];
 
   const FORMAS = {
-    frio: { cx: 200, top: 196, bot: 548, rt: 106, rb: 74, cuerpo: 156, zoom: 1 },
-    taza: { cx: 200, top: 340, bot: 548, rt: 92, rb: 72, cuerpo: 104, zoom: 1.16 },
+    frio: { cx: 200, top: 196, bot: 548, rt: 106, rb: 74, cuerpo: 74, zoom: 1 },
+    taza: { cx: 200, top: 340, bot: 548, rt: 92, rb: 72, cuerpo: 62, zoom: 1.16 },
   };
   const DUR = { vierte: 2, cae: 1.3, pared: 1.6, crema: 1.7, hilo: 1.3, polvo: 1.4, arte: 1.3, cierra: 2 };
   const SOLAPE = 0.42;                    // segundos que un paso se encima con el anterior
@@ -437,7 +437,7 @@
   }
 
   /* Letras proyectadas sobre el cilindro: cada una ocupa un arco y se comprime hacia la orilla. */
-  function impresion(c, f, giro, frente, detalle) {
+  function impresion(c, f, giro, frente) {
     const poner = (txt, centro, arco, y, tam) => {
       const a = ((centro + giro + Math.PI) % TAU + TAU) % TAU - Math.PI;
       if ((Math.cos(a) > 0) !== frente) return;
@@ -453,12 +453,8 @@
     c.textAlign = 'center'; c.textBaseline = 'alphabetic';
     c.fillStyle = NARANJA; c.globalAlpha = frente ? 0.96 : 0.42;
     c.font = `700 ${f.cuerpo}px Rokkitt, "Rockwell", serif`;
-    const y = lerp(f.top, f.bot, 0.66);
-    ['9', '1', '1'].forEach((d, j) => poner(d, (j - 1) * 0.86, 0.84, y));
-    if (detalle) {
-      c.font = `500 ${f.cuerpo * 0.085}px Lexend, sans-serif`;
-      [...'enjoy life   drink coffee'].forEach((l, j, t) => l.trim() && poner(l, (j - (t.length - 1) / 2) * 0.096, 0.08, y + f.cuerpo * 0.19));
-    }
+    const y = lerp(f.top, f.bot, 0.62), arco = f.cuerpo / f.rt * 0.57;   // chico: que se vean las capas
+    ['9', '1', '1'].forEach((d, j) => poner(d, (j - 1) * arco * 1.02, arco, y));
     c.restore();
   }
 
@@ -613,7 +609,7 @@
   }
 
   /* ---------- Cuadro completo ---------- */
-  function dibujar(c, g, T, detalle = true) {
+  function dibujar(c, g, T) {
     const { f, bebida } = g, p = g.pasos.map(s => tramo(T, s.t0, s.t0 + s.d));
     const L = capas(g, p), sy = yDe(f, L.nivel), frio = bebida.forma === 'frio', domo = bebida.tapa === 'domo';
     const fin = p[p.length - 1], giro = Math.PI * (1 - suave(tramo(fin, 0.3, 0.95)));
@@ -626,7 +622,7 @@
     c.save();
     c.translate(f.cx, f.bot); c.scale(f.zoom, f.zoom); c.translate(-f.cx, -f.bot);
     cristalTrasero(c, f, !frio);
-    impresion(c, f, giro, false, false);
+    impresion(c, f, giro, false);
     pared(c, g, p, L, false);
     if (L.nivel > 0.002) liquido(c, g, p, T, L, oleaje);
     solidos(c, g, p, L, false);
@@ -636,7 +632,7 @@
     if (frio) popote(c, f, domo ? sy - 60 : sy, tramo(fin, 0.22, 0.6), domo);
     else vapor(c, f, sy, T, tramo(fin, 0, 0.6));
     utensilios(c, g, p, T, L, 'chorro');
-    impresion(c, f, giro, true, detalle);
+    impresion(c, f, giro, true);
     cristalFrontal(c, f, tramo(fin, 0.45, 1));
     if (frio) tapa(c, f, tramo(fin, 0, 0.38), domo);
     utensilios(c, g, p, T, L, 'util');
@@ -706,7 +702,7 @@
       const c = canvas.getContext('2d'), e = w / W, g = crearGuion(bebida);
       if (taza) g.f = { ...g.f, zoom: 1 };     // a su tamaño real junto a los vasos, y con el asa completa
       c.setTransform(e, 0, 0, e, -X * e, -Y * e);
-      dibujar(c, g, g.total, false);
+      dibujar(c, g, g.total);
     }
   }
   globalThis.Vaso = Vaso;
