@@ -10,13 +10,17 @@
 
   const sabor = b => b.nota.split('. ')[0].replace(/\.$/, '');   // la nota dice primero a qué sabe
 
+  const imagen = (b, extra = '') => b.foto
+    ? `<img src="fotos/${b.id}.webp" class="${b.forma}" alt="" width="304" height="541" ${extra}>`
+    : `<canvas data-id="${b.id}" class="${b.forma}" width="244" height="522" aria-hidden="true"></canvas>`;
+
   $('.categorias').innerHTML = MENU.map(m => `<a href="#${m.id}">${m.titulo}</a>`).join('');
   $('#secciones').innerHTML = MENU.map(m => `
     <section class="repisa" id="${m.id}">
       <h2>${m.titulo}</h2>
       <ul>${m.bebidas.map(b => `
         <li><a href="#${b.id}">
-          <span class="foto"><canvas data-id="${b.id}" width="244" height="522"></canvas></span>
+          <span class="foto">${imagen(b, 'loading="lazy"')}</span>
           <span class="rotulo"><span class="nombre">${b.nombre}</span><span class="sabor">${sabor(b)}</span><span class="precio">${pesos(b.precio)}</span></span>
         </a><button type="button" class="mas" data-suma="${b.id}"></button></li>`).join('')}
       </ul>
@@ -30,7 +34,7 @@
   /* Pedido */
   const nombre = l => Pedido.productos.get(l.id).nombre;
   const CREPA = '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M3 22C4 9 24 3 40 7 52 10 58 18 57 25L24 57C20 59 17 57 16 53Z" fill="#D99A50"/><path d="M3 22C4 9 24 3 40 7 48 9 53 13 55 18 44 15 32 20 27 30L19 56C17 56 16 55 16 53Z" fill="#F3CF93"/><path d="M27 30C32 20 44 15 55 18" fill="none" stroke="#B9783A" stroke-width="1.6"/><g fill="#C98A45"><circle cx="15" cy="20" r="2"/><circle cx="27" cy="13" r="1.6"/><circle cx="17" cy="35" r="1.7"/><circle cx="41" cy="30" r="1.8"/></g><path d="M8 25L22 10 18 33 35 9 26 44 47 12 34 44 54 21" fill="none" stroke="#3E1F14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
-  const dibujo = id => { const b = bebidas.find(x => x.id === id); return b ? `<canvas data-id="${id}" class="${b.forma}" aria-hidden="true"></canvas>` : CREPA; };
+  const dibujo = id => { const b = bebidas.find(x => x.id === id); return b ? imagen(b) : CREPA; };
 
   function pintarPedido() {
     const n = Pedido.piezas(lineas), total = pesos(Pedido.total(lineas));
@@ -130,7 +134,7 @@
     $('#f-agregar').onclick = () => { agregar(l, donde); cerrar(); };
     cuenta();
   }
-  let vaso = null, portada = null, turno = 0;
+  let vaso = null, turno = 0;
   /* Lienzo nuevo en cada bebida: un canvas que ya dibujó en 2D no puede pasar a 3D, ni al revés. */
   function lienzo(tres) {
     const viejo = $('#vaso-ficha'), c = viejo.cloneNode();
@@ -156,6 +160,7 @@
     }
     vaso ??= new Vaso(c, b, opciones);
     vaso.reproducir();
+    return vaso;
   }
   function abrir(b) {
     $('#f-nombre').textContent = b.nombre;
@@ -166,13 +171,13 @@
       <li><button type="button"><i style="background:${s.color}"></i><span>${s.nombre}</span><small>${s.cant}</small></button></li>`).join('');
     const filas = [...$('#f-pasos').children];
     gusto(b);
-    filas.forEach((li, n) => li.firstElementChild.onclick = () => vaso?.irA(n));
 
     if (!ficha.open) ficha.showModal();
     ficha.scrollTop = 0;
     $('#f-nombre').focus({ preventScroll: true });
-    portada?.terminar();
-    servir(b, {
+    /* Con foto, la ficha abre con ella y la preparación empieza cuando la piden */
+    const escena = $('.escena'), preparar = () => { escena.classList.remove('con-foto'); return servir(b, opciones); };
+    const opciones = {
       alCambiarPaso: n => {
         $('#f-paso').textContent = b.pasos[n] ? `${b.pasos[n].nombre}, ${b.pasos[n].cant}` : '';
         filas.forEach((li, j) => {
@@ -180,7 +185,14 @@
           j === n ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current');
         });
       },
-    });
+    };
+    filas.forEach((li, n) => li.firstElementChild.onclick = async () => (vaso ?? await preparar())?.irA(n));
+    escena.classList.toggle('con-foto', !!b.foto);
+    if (!b.foto) return preparar();
+    turno++; vaso?.destruir(); vaso = null;
+    $('#f-paso').textContent = $('#f-estado').textContent = '';
+    $('#f-foto').src = `fotos/${b.id}.webp`; $('#f-foto').alt = b.nombre;
+    $('#ver').onclick = () => { preparar(); $('#repetir').focus({ preventScroll: true }); };
   }
 
   /* Cada paso hacia una ficha o el pedido queda marcado en el historial: así "cerrar" regresa a donde
@@ -233,9 +245,7 @@
   const fuentes = Promise.all(['700 80px Rokkitt', '500 12px Lexend'].map(f => document.fonts.load(f, '911')));
   Promise.race([fuentes, new Promise(r => setTimeout(r, 2500))]).catch(() => {}).then(() => {
     miniaturas();
-    portada = new Vaso($('#vaso-portada'), estrella);
     ruta();
-    if (!ficha.open) portada.reproducir(); else portada.terminar();
   });
   fuentes.then(() => miniaturas(), () => {});
 })();

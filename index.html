@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Rokkitt:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="estilos.css?v=194671f8">
+<link rel="stylesheet" href="estilos.css?v=e1cd3f7a">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -47,8 +47,8 @@
         <a class="boton claro" href="#menu">Ver el menú</a>
       </div>
     </div>
-    <a class="destacada" href="#caramel-macchiato" aria-label="Caramel Macchiato, ver cómo se prepara">
-      <canvas id="vaso-portada" width="400" height="600"></canvas>
+    <a class="destacada" href="#caramel-macchiato" aria-label="Caramel Macchiato, ver la bebida">
+      <img src="fotos/caramel-macchiato.webp" alt="" width="304" height="541" fetchpriority="high">
     </a>
   </section>
 
@@ -72,14 +72,16 @@
       <a href="https://www.google.com/maps/search/?api=1&amp;query=911+Caf%C3%A9+Boutique+Nogales+Sonora" target="_blank" rel="noopener">Cómo llegar</a>
       <a href="https://www.instagram.com/911cafeboutique" target="_blank" rel="noopener">Instagram</a>
     </p>
-    <p class="aviso">Demo. Las recetas, los precios y las notas son de muestra.</p>
+    <p class="aviso">Demo. Las fotos, las recetas, los precios y las notas son de muestra.</p>
   </div>
 </footer>
 
 <dialog id="ficha" aria-labelledby="f-nombre">
   <div class="escena">
+    <img id="f-foto" alt="" width="304" height="541">
     <canvas id="vaso-ficha" width="400" height="600" role="img"></canvas>
     <button type="button" class="redondo" id="repetir" aria-label="Repetir preparación"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12a7 7 0 1 0 2.4-5.3M7.8 2.8v4.4h4.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="boton" id="ver">Ver cómo se prepara</button>
     <p id="f-paso" aria-hidden="true"></p>
     <p id="f-estado" role="status"></p>
   </div>
@@ -126,10 +128,10 @@
   <button type="button" class="redondo cerrar" aria-label="Cerrar pedido"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 </dialog>
 
-<script src="recetas.js?v=6fe77b91"></script>
+<script src="recetas.js?v=b754f294"></script>
 <script src="pedido.js?v=ed46161d"></script>
 <script src="vaso.js?v=1dcf1e94"></script>
 <script src="vaso3d.js?v=e43a5873"></script>
-<script src="app.js?v=cec1578a"></script>
+<script src="app.js?v=a9822d1e"></script>
 </body>
 </html>

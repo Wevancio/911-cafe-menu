@@ -13,7 +13,8 @@ Es una demo: las recetas, los precios y las notas son de muestra.
 | `vaso.js` | El componente animado, sin dependencias |
 | `vaso3d.js` | La versión 3D del vaso, para las bebidas con `tresD: true` |
 | `app.js` | Repisas, ficha, horario y enlaces |
-| `estilos.css` | Materiales del local, tipografía, adaptación a móvil |
+| `estilos.css` | Colores, tipografía, adaptación a móvil |
+| `fotos/` | Una foto por bebida con `foto: true`. Las de la demo están hechas con IA (Magnific) |
 | `recetas.test.js`, `pedido.test.js` | `node --test`: avisan si una receta no se puede dibujar o si una cuenta, un horario o el mensaje salen mal |
 | `versiones.test.js` | `node --test`: tras cambiar un .js o .css, dice qué `?v=` escribir en las páginas para que nadie vea archivos viejos |
 
@@ -93,17 +94,20 @@ Carga `vaso.js` solo en el cliente. El canvas necesita ancho por CSS y `aspect-r
 
 ## Assets para la versión final
 
-La demo no usa ninguna imagen: todo está dibujado en código.
+Nueve bebidas tienen foto hecha con IA; las otras nueve están dibujadas en código. Las fotos son solo para la demo: hay que cambiarlas por fotos de las bebidas reales.
+
+**Poner una foto:** guardar `fotos/<id>.webp` y agregar `foto: true` a la bebida en `recetas.js`. El vaso va sin fondo, a 9:16, y su base toca el borde de abajo.
 
 - [ ] Logo original en **SVG** (el de la demo está reconstruido con tipografía)
 - [ ] Impresión del vaso en **SVG**, para reemplazar el 911 dibujado
-- [ ] Fotos de alimentos, si se agregan, en **WebP** de 800 px y menos de 80 KB
+- [ ] Fotos reales de las 18 bebidas en **WebP** sin fondo, de 1000 px de alto y menos de 80 KB. Las de la demo miden unos 600 px
 - [ ] **PNG** solo para la imagen al compartir el enlace, 1200 × 630
 - [ ] Menú, precios y gramajes reales
 
 ## Rendimiento en móvil
 
-- [x] Un solo vaso animado a la vez. Los 18 de la repisa se dibujan una vez y quedan fijos
+- [x] Un solo vaso animado a la vez, y solo cuando lo piden si la bebida tiene foto. Los dibujos de la repisa quedan fijos
+- [x] Las 9 fotos pesan 180 KB en total y se cargan al acercarse a ellas
 - [x] Resolución limitada a 2x
 - [x] La animación se detiene al terminar y al cerrar la ficha
 - [x] Si la pestaña se oculta, retoma donde iba

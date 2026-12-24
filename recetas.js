@@ -1,6 +1,7 @@
 /* Datos del menú. Para cambiar una bebida solo se toca este archivo.
 
    Bebida: { id, nombre, precio, nota, forma: 'frio' | 'taza', tapa: 'plana' | 'domo', pasos: [...] }
+           foto: true   usa fotos/<id>.webp en lugar del dibujo (vaso sin fondo, 9:16, apoyado en el borde de abajo)
            tresD: true  la ficha usa vaso3d.js (solo si todos sus pasos existen en 3D; la prueba lo revisa)
 
    Pasos, en el orden en que se preparan:
@@ -43,7 +44,7 @@ globalThis.MENU = [
   {
     id: 'cafe', titulo: 'Café', extras: true, bebidas: [
       {
-        id: 'cold-brew', nombre: 'Cold Brew', precio: 72, forma: 'frio', tapa: 'plana', tresD: true,
+        id: 'cold-brew', nombre: 'Cold Brew', precio: 72, forma: 'frio', tapa: 'plana', foto: true, tresD: true,
         nota: 'Intenso, poco ácido y con crema dulce. Café lento para gente con prisa.',
         pasos: [
           hielo(10),
@@ -52,7 +53,7 @@ globalThis.MENU = [
         ],
       },
       {
-        id: 'latte', nombre: 'Latte', precio: 65, forma: 'taza', tresD: true,
+        id: 'latte', nombre: 'Latte', precio: 65, forma: 'taza', foto: true, tresD: true,
         nota: 'Espresso suave con mucha leche cremosa. El de siempre, con hojita arriba.',
         pasos: [
           { tipo: 'vierte', con: 'shot', nombre: 'Espresso doble', cant: '60 ml', alto: 0.2, color: ESPRESSO },
@@ -62,7 +63,7 @@ globalThis.MENU = [
         ],
       },
       {
-        id: 'caramel-macchiato', nombre: 'Caramel Macchiato', precio: 82, forma: 'frio', tapa: 'plana', tresD: true,
+        id: 'caramel-macchiato', nombre: 'Caramel Macchiato', precio: 82, forma: 'frio', tapa: 'plana', foto: true, tresD: true,
         nota: 'Vainilla abajo, espresso arriba y caramelo por todos lados. Tú decides si lo revuelves.',
         pasos: [
           { tipo: 'pared', nombre: 'Caramelo en el vaso', cant: '15 ml', color: CARAMELO },
@@ -76,7 +77,7 @@ globalThis.MENU = [
   {
     id: 'temporada', titulo: 'Temporada', extras: true, bebidas: [
       {
-        id: 'pumpkin-spice-latte', nombre: 'Pumpkin Spice Latte', precio: 89, forma: 'frio', tapa: 'domo',
+        id: 'pumpkin-spice-latte', nombre: 'Pumpkin Spice Latte', precio: 89, forma: 'frio', tapa: 'domo', foto: true,
         nota: 'Calabaza, canela y espresso con crema batida. Sabe a suéter.',
         pasos: [
           { tipo: 'vierte', con: 'botella', nombre: 'Calabaza especiada', cant: '30 ml', alto: 0.1, color: '#CB651B' },
@@ -86,7 +87,7 @@ globalThis.MENU = [
         ],
       },
       {
-        id: 'maple-salted', nombre: 'Maple Salted', precio: 89, forma: 'frio', tapa: 'plana',
+        id: 'maple-salted', nombre: 'Maple Salted', precio: 89, forma: 'frio', tapa: 'plana', foto: true,
         nota: 'Miel de maple con espuma fría salada. Dulce primero, salado después.',
         pasos: [
           { tipo: 'pared', nombre: 'Maple', cant: '20 ml', color: '#9A4A12' },
@@ -96,7 +97,7 @@ globalThis.MENU = [
         ],
       },
       {
-        id: 'dirty-chai-pumpkin', nombre: 'Dirty Chai Pumpkin', precio: 95, forma: 'frio', tapa: 'domo',
+        id: 'dirty-chai-pumpkin', nombre: 'Dirty Chai Pumpkin', precio: 95, forma: 'frio', tapa: 'domo', foto: true,
         nota: 'Chai con calabaza y un shot que nadie pidió, pero todos agradecen.',
         pasos: [
           { tipo: 'vierte', con: 'botella', nombre: 'Calabaza especiada', cant: '20 ml', alto: 0.08, color: '#CB651B' },
@@ -110,7 +111,7 @@ globalThis.MENU = [
   {
     id: 'matcha-chai', titulo: 'Matcha y chai', extras: true, bebidas: [
       {
-        id: 'matcha-latte', nombre: 'Matcha Latte', precio: 85, forma: 'frio', tapa: 'plana',
+        id: 'matcha-latte', nombre: 'Matcha Latte', precio: 85, forma: 'frio', tapa: 'plana', foto: true,
         nota: 'Matcha batido sobre leche fría. Sí, te ponemos hasta la última gotita.',
         pasos: [
           hielo(9), leche(0.52, 210),
@@ -118,7 +119,7 @@ globalThis.MENU = [
         ],
       },
       {
-        id: 'matcha-fresa', nombre: 'Matcha Fresa', precio: 92, forma: 'frio', tapa: 'plana',
+        id: 'matcha-fresa', nombre: 'Matcha Fresa', precio: 92, forma: 'frio', tapa: 'plana', foto: true,
         nota: 'Fresa dulce, leche y matcha. El popote decide por cuál piso empiezas.',
         pasos: [
           { tipo: 'vierte', con: 'licuadora', nombre: 'Puré de fresa', cant: '60 ml', alto: 0.2, color: '#CF3A4A', grano: '#F3B9A0' },
@@ -127,7 +128,7 @@ globalThis.MENU = [
         ],
       },
       {
-        id: 'chai-latte', nombre: 'Chai Latte', precio: 70, forma: 'taza',
+        id: 'chai-latte', nombre: 'Chai Latte', precio: 70, forma: 'taza', foto: true,
         nota: 'Té negro especiado con leche espumosa. Clavo, cardamomo y cero pendientes.',
         pasos: [
           { tipo: 'vierte', con: 'jarra', nombre: 'Té chai', cant: '120 ml', alto: 0.32, color: '#8C4B22' },

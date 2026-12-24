@@ -12,6 +12,7 @@ test('recetas válidas', () => {
   for (const b of MENU.flatMap(m => m.bebidas)) {
     const alto = b.pasos.reduce((n, s) => n + (s.alto || 0), 0);
     assert.ok(alto > 0.6 && alto <= 0.93, `${b.id}: llena ${alto}`);
+    if (b.foto) assert.ok(fs.existsSync(`${__dirname}/fotos/${b.id}.webp`), `${b.id}: falta su foto`);
     for (const s of b.pasos) {
       assert.match(s.color, /^#[0-9A-F]{6}$/i, `${b.id}: color de ${s.nombre}`);
       for (const pieza of [s.con, s.que]) if (pieza) assert.ok(new RegExp(`^    ${pieza}\\(c`, 'm').test(motor), `${b.id}: falta ${pieza}`);
