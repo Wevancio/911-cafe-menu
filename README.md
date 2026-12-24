@@ -15,6 +15,7 @@ Es una demo: las recetas, los precios y las notas son de muestra.
 | `app.js` | Repisas, ficha, horario y enlaces |
 | `estilos.css` | Materiales del local, tipografía, adaptación a móvil |
 | `recetas.test.js`, `pedido.test.js` | `node --test`: avisan si una receta no se puede dibujar o si una cuenta, un horario o el mensaje salen mal |
+| `versiones.test.js` | `node --test`: tras cambiar un .js o .css, dice qué `?v=` escribir en las páginas para que nadie vea archivos viejos |
 
 ## Cómo vende
 
